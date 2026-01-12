@@ -4,23 +4,18 @@ export KUBE_EDITOR="mcedit"
 export ETCDCTL_API=3
 
 source <(kubectl completion bash)
-source <(kubeadm completion bash)
 
 #https://github.com/ahmetb/kubectl-aliases
-[ -f ~/.kubectl_aliases ] && source ~/.kubectl_aliases
+[ -f ~/.dotfiles/kubectl-aliases/.kubectl_aliases ] && source ~/.dotfiles/kubectl-aliases/.kubectl_aliases
 
 #https://github.com/cykerway/complete-alias
 [ -f ~/.dotfiles/complete-alias/complete_alias ] && source ~/.dotfiles/complete-alias/complete_alias
-for _a in $(sed '/^alias /!d;s/^alias //;s/=.*$//' ~/.kubectl_aliases); do
+for _a in $(sed '/^alias /!d;s/^alias //;s/=.*$//' ~/.dotfiles/kubectl-aliases/.kubectl_aliases); do
   complete -F _complete_alias "$_a"
 done
 for _a in $(sed '/^alias /!d;s/^alias //;s/=.*$//' ~/.bash_aliases); do
   complete -F _complete_alias "$_a"
 done
-
-#https://github.com/jonmosco/kube-ps1
-[ -f ~/.dotfiles/kube-ps1/kube-ps1.sh ] && source ~/.dotfiles/kube-ps1/kube-ps1.sh
-export PS1='[\u@\h \W $(kube_ps1)]\$ '
 
 #https://github.com/ahmetb/kubectx
 [ -f $HOME/.dotfiles/kubectx/completion/kubectx.bash ] && source $HOME/.dotfiles/kubectx/completion/kubectx.bash
@@ -28,7 +23,7 @@ export PATH="$HOME/.dotfiles/kubectx:$PATH"
 
 #export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
-#my alias
+#kubernetes alias
 alias kar='kubectl apply --record --recursive -f'
 alias kc='kubectl create'
 alias kce='kubectl create --edit -f'
